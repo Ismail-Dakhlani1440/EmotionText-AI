@@ -1,0 +1,14 @@
+seed: 42
+
+data:
+  dataset_name: dair-ai/emotion
+  processed_dir: data/processed
+
+labels: [sadness, joy, love, anger, fear, surprise]
+
+preprocessing:
+  vocab_size: 10000
+  oov_token: "<OOV>"
+  max_len: 41
+  padding: pre
+  truncating: post
