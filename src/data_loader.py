@@ -1,12 +1,9 @@
 from datasets import load_dataset
 
 
-def load_emotion_dataset(name="dair-ai/emotion"):
+def load_data(name="dair-ai/emotion"):
     dataset = load_dataset(name)
-    return {split: dataset[split].to_pandas() for split in ["train", "validation", "test"]}
-
-
-def add_emotion_names(df, labels):
-    df = df.copy()
-    df["emotion"] = df["label"].map(dict(enumerate(labels)))
-    return df
+    train = dataset["train"].to_pandas()
+    val = dataset["validation"].to_pandas()
+    test = dataset["test"].to_pandas()
+    return train, val, test
