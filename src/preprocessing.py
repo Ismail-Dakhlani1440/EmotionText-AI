@@ -13,11 +13,11 @@ def tokenize(text):
     return text.split()
 
 
-def build_vocab(train_texts, vocab_size=10000, oov_token="<OOV>"):
-    counts = Counter(word for text in train_texts for word in tokenize(text))
-    vocab = {PAD_TOKEN: PAD_ID, oov_token: OOV_ID}
-    for index, (word, _) in enumerate(counts.most_common(vocab_size - 2), start=2):
-        vocab[word] = index
+def build_vocab(texts, vocab_size=10000):
+    word_counts = Counter(" ".join(texts).split())
+    vocab = {"<PAD>": 0, "<OOV>": 1}
+    for word, count in word_counts.most_common(vocab_size - 2):
+        vocab[word] = len(vocab)
     return vocab
 
 
